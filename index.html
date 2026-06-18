@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Controle de Presença</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+<div class="container py-4">
+
+<h1 class="text-center mb-4">Controle de Presença Escolar</h1>
+
+<div id="mensagem"></div>
+
+<div class="card mb-4">
+<div class="card-header">Salas</div>
+<div class="card-body">
+
+<div class="row">
+<div class="col-md-8">
+<input type="text" id="nomeSala" class="form-control" placeholder="Nome da sala">
+</div>
+
+<div class="col-md-4">
+<button class="btn btn-primary w-100" onclick="cadastrarSala()">Cadastrar</button>
+</div>
+</div>
+
+<hr>
+
+<table class="table table-striped">
+<thead>
+<tr>
+<th>ID</th>
+<th>Nome</th>
+</tr>
+</thead>
+<tbody id="listaSalas"></tbody>
+</table>
+
+</div>
+</div>
+
+<div class="card mb-4">
+<div class="card-header">Alunos</div>
+
+<div class="card-body">
+
+<div class="row g-2">
+
+<div class="col-md-5">
+<input type="text" id="nomeAluno" class="form-control" placeholder="Nome do aluno">
+</div>
+
+<div class="col-md-4">
+<select id="salaAluno" class="form-select">
+<option value="">Selecione uma sala</option>
+</select>
+</div>
+
+<div class="col-md-3">
+<button class="btn btn-success w-100" onclick="cadastrarAluno()">Cadastrar</button>
+</div>
+
+</div>
+
+<hr>
+
+<table class="table table-striped">
+<thead>
+<tr>
+<th>Aluno</th>
+<th>Sala</th>
+</tr>
+</thead>
+<tbody id="listaAlunos"></tbody>
+</table>
+
+</div>
+</div>
+
+<div class="card mb-4">
+<div class="card-header">Presença</div>
+
+<div class="card-body">
+
+<div class="row g-2">
+
+<div class="col-md-4">
+<select id="alunoPresenca" class="form-select">
+<option value="">Selecione um aluno</option>
+</select>
+</div>
+
+<div class="col-md-3">
+<input type="date" id="dataPresenca" class="form-control">
+</div>
+
+<div class="col-md-2">
+<select id="statusPresenca" class="form-select">
+<option value="true">Presente</option>
+<option value="false">Falta</option>
+</select>
+</div>
+
+<div class="col-md-3">
+<button class="btn btn-warning w-100" onclick="registrarPresenca()">Registrar</button>
+</div>
+
+</div>
+
+</div>
+</div>
+<div class="card mb-4">
+<div class="card-header">Histórico</div>
+<div class="card-body">
+<table class="table table-bordered">
+<thead>
+<tr>
+<th>Aluno</th>
+<th>Data</th>
+<th>Histórico</th>
+</tr>
+</thead>
+<tbody id="listaHistorico"></tbody>
+</table>
+</div>
+</div>
+<div class="card">
+<div class="card-header">Relatórios</div>
+<div class="card-body">
+<button class="btn btn-info mb-3" onclick="gerarRelatorio()">
+Gerar Relatório
+</button>
+<div id="relatorio"></div>
+
+</div>
+</div>
+
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
